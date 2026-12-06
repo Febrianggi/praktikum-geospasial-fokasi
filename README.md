@@ -52,7 +52,10 @@ data/
   templat_pencatatan_gps.csv         templat kosong untuk survei GPS
 scripts/prep_data.py                 membuat data/olahan/ dari data/sumber/
 docs/PANDUAN_PRAKTIKUM.md            jadwal, langkah demo, dan daftar tanya jawab untuk pemateri
+CHANGELOG.md                         catatan perubahan per commit
 ```
+
+Lihat [`CHANGELOG.md`](CHANGELOG.md) untuk riwayat perubahan per commit.
 
 Untuk membuat ulang `data/olahan/`:
 
