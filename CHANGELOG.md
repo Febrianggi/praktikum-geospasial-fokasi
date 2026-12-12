@@ -6,7 +6,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
+- [2026-12-12: Memisahkan inferensi Moran global dan eksplorasi LISA](#2026-12-12-memisahkan-inferensi-moran-global-dan-eksplorasi-lisa)
+- [`5458385` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#5458385-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`903f0f1` · 2026-12-06 — Menambahkan catatan perubahan bahasa Indonesia dan menautkannya dari README](#903f0f1-2026-12-06-menambahkan-catatan-perubahan-bahasa-indonesia-dan-menautkannya-dari-readme)
 - [`2d7b267` · 2026-11-22 — Menyimpan ulang output sel eksekusi pada Praktikum_Geospasial.ipynb](#2d7b267-2026-11-22-menyimpan-ulang-output-sel-eksekusi-pada-praktikum_geospasialipynb)
 - [`c39d175` · 2026-11-22 — Memperbarui tautan README dan menyederhanakan tabel modul](#c39d175-2026-11-22-memperbarui-tautan-readme-dan-menyederhanakan-tabel-modul)
@@ -19,7 +20,22 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`3eb04c6` · 2026-11-20 — Memperbaiki tautan repositori dan menambahkan .gitignore](#3eb04c6-2026-11-20-memperbaiki-tautan-repositori-dan-menambahkan-gitignore)
 - [`7fe2d93` · 2026-11-20 — Unggahan awal materi dan dataset praktikum geospasial](#7fe2d93-2026-11-20-unggahan-awal-materi-dan-dataset-praktikum-geospasial)
 
-## 2026-12-07: Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
+## 2026-12-12: Memisahkan inferensi Moran global dan eksplorasi LISA
+
+Uji global belum memberi cukup bukti autokorelasi. Bukti lokal perlu dibaca bersama koreksi pengujian berganda.
+
+### Ringkasan perubahan
+
+- **Metode (`Praktikum_Geospasial.ipynb`)** Melaporkan probabilitas mentah dan terkoreksi untuk 38 pengujian.
+- **Interpretasi (`docs/PANDUAN_PRAKTIKUM.md`)** Memisahkan sensitivitas pilihan k dari hipotesis penyebab yang belum diuji.
+
+### Berkas berubah (3)
+
+- `M` `CHANGELOG.md` — Mencatat revisi ini dan menautkan commit sebelumnya.
+- `M` `Praktikum_Geospasial.ipynb` — Melaporkan probabilitas mentah dan terkoreksi untuk 38 pengujian.
+- `M` `docs/PANDUAN_PRAKTIKUM.md` — Memisahkan sensitivitas pilihan k dari hipotesis penyebab yang belum diuji.
+
+## `5458385` (2026-12-07): Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas
 
 Merombak catatan perubahan berbahasa Indonesia ini untuk mengisi commit `903f0f1` dan `2d7b267` yang belum tercatat, menambahkan daftar isi yang dapat diklik, memperluas penjelasan setiap commit dengan ringkasan naratif dan poin perubahan, serta memberi keterangan pada tiap berkas.
 

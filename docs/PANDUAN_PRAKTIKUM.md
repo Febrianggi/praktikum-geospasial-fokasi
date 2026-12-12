@@ -38,8 +38,8 @@ Untuk peserta, bagikan tautan repo atau tautan *Buka di Colab*. Peserta memilih 
 | Hasil | Nilai | Letak |
 |---|---|---|
 | Peringkat 38 provinsi | 40,85% (Papua Pegunungan) sampai 99,39% (Kalimantan Utara); 8 provinsi di bawah nasional 84,71% | M7 In[18], `output/peringkat_ketahanan_bangunan_2024.png` |
-| Moran's I (KNN k=4) | I = 0,090; E(I) = −0,027; p ≈ 0,12 (999 permutasi): tidak signifikan | M7 In[19] |
-| LISA (α = 0,05) | High-High: Sumatera Utara, Kalimantan Utara, Maluku Utara; tidak ada Low-Low | M7 In[20], `output/peta_lisa_ketahanan_bangunan_2024.png` |
+| Moran global (KNN k = 4) | I = 0,090, E(I) = −0,027, p = 0,122. Bukti belum cukup untuk menyimpulkan autokorelasi spasial global pada α = 0,05. Seed 42 dan 999 permutasi. | M7 In[19] |
+| LISA eksploratif (k = 4, seed 42, 999 permutasi) | High-High pada p mentah untuk Sumatera Utara (0,022), Kalimantan Utara (0,002) dan Maluku Utara (0,047). Tidak ada yang lolos Benjamini–Hochberg pada FDR 5% untuk 38 uji. Nilai p terkoreksi terkecil 0,076. | M7 In[20] |
 | Kasus keputusan | Provinsi < 80% yang punya episentrum di dalam poligon: Jawa Barat, Banten, NTT, Papua Tengah, Papua Pegunungan | M8 In[21]–In[22] |
 | Jawaban kasus (temuan, batasan, rekomendasi) | Kunci jawaban tertulis | Notebook, sel jawaban setelah In[22]; juga sel jawaban M2 dan M7 |
 
@@ -50,7 +50,7 @@ Kode lengkap semua langkah ada di notebook. PPT pengantar sengaja tidak memuat k
 | Pertanyaan yang mungkin muncul | Jawaban singkat |
 |---|---|
 | Kenapa tidak memakai radius untuk memasukkan episentrum ke provinsi? | Radius memaksa titik di laut masuk ke provinsi tertentu dan menambah bias. Provinsi hanya diberikan bila episentrum berada di dalam poligon. |
-| Perbedaannya besar, kenapa Moran's I tidak signifikan? | Perbedaan besar tidak sama dengan mengelompok. Provinsi dengan nilai rendah tersebar di barat dan timur. |
+| Mengapa perbedaan antarprovinsi besar? | Uji pada k = 4 belum memberi cukup bukti autokorelasi spasial global. Faktor lokal merupakan hipotesis terpisah yang perlu diuji. |
 | Queen atau KNN? | Queen untuk wilayah daratan. Untuk kepulauan pakai KNN atau jarak, lalu uji sensitivitasnya (k=3 memberi p ≈ 0,06). |
 | Apakah indikator ini mengukur ketahanan gempa? | Tidak. Indikator ini tentang atap, dinding, dan lantai yang memenuhi syarat menurut definisi BPS. |
 | Bagaimana dengan data survei sendiri? | Pakai `data/templat_pencatatan_gps.csv` dan fungsi `validasi_koordinat` di M2. |
