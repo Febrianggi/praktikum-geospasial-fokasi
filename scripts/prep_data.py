@@ -1,6 +1,6 @@
 """Siapkan data olahan dari sumber lokal. Tidak ada data yang ditebak atau disintesis."""
 import re, sys, json
-import numpy as np, pandas as pd, geopandas as gpd
+import pandas as pd, geopandas as gpd
 from shapely.validation import make_valid
 
 P = sys.argv[1]            # folder paket

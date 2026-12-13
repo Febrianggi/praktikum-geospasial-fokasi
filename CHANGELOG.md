@@ -6,7 +6,8 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 
 ## Daftar Isi
 
-- [2026-12-12: Memisahkan inferensi Moran global dan eksplorasi LISA](#2026-12-12-memisahkan-inferensi-moran-global-dan-eksplorasi-lisa)
+- [2026-12-13: Menghapus pustaka mapclassify dan impor numpy yang tidak terpakai](#2026-12-13-menghapus-pustaka-mapclassify-dan-impor-numpy-yang-tidak-terpakai)
+- [`e2e1ba1` (2026-12-12): Memisahkan inferensi Moran global dan eksplorasi LISA](#e2e1ba1-2026-12-12-memisahkan-inferensi-moran-global-dan-eksplorasi-lisa)
 - [`5458385` · 2026-12-07 — Memperbarui catatan perubahan dengan daftar isi dan penjelasan berkas](#5458385-2026-12-07-memperbarui-catatan-perubahan-dengan-daftar-isi-dan-penjelasan-berkas)
 - [`903f0f1` · 2026-12-06 — Menambahkan catatan perubahan bahasa Indonesia dan menautkannya dari README](#903f0f1-2026-12-06-menambahkan-catatan-perubahan-bahasa-indonesia-dan-menautkannya-dari-readme)
 - [`2d7b267` · 2026-11-22 — Menyimpan ulang output sel eksekusi pada Praktikum_Geospasial.ipynb](#2d7b267-2026-11-22-menyimpan-ulang-output-sel-eksekusi-pada-praktikum_geospasialipynb)
@@ -20,7 +21,24 @@ Keterangan status: `A` Ditambahkan · `M` Diubah · `D` Dihapus · `R` Diganti n
 - [`3eb04c6` · 2026-11-20 — Memperbaiki tautan repositori dan menambahkan .gitignore](#3eb04c6-2026-11-20-memperbaiki-tautan-repositori-dan-menambahkan-gitignore)
 - [`7fe2d93` · 2026-11-20 — Unggahan awal materi dan dataset praktikum geospasial](#7fe2d93-2026-11-20-unggahan-awal-materi-dan-dataset-praktikum-geospasial)
 
-## 2026-12-12: Memisahkan inferensi Moran global dan eksplorasi LISA
+## 2026-12-13: Menghapus pustaka mapclassify dan impor numpy yang tidak terpakai
+
+Audit kode menemukan bahwa notebook memasang dan mengimpor `mapclassify` tanpa pernah memakainya (peta dibuat dengan `folium` dan matplotlib tanpa `scheme=`), dan `scripts/prep_data.py` mengimpor `numpy` tanpa memakainya. Keduanya dihapus agar instalasi lebih ringan; hasil analisis tidak berubah.
+
+### Ringkasan perubahan
+
+- **Dependensi notebook (`Praktikum_Geospasial.ipynb`):** sel persiapan tidak lagi mengimpor dan memasang `mapclassify`; `folium`, `libpysal`, dan `esda` tetap dipasang karena dipakai.
+- **Daftar paket (`requirements.txt`):** baris `mapclassify` dihapus.
+- **Skrip data (`scripts/prep_data.py`):** impor `numpy` yang tidak dipakai dihapus.
+
+### Berkas berubah (4)
+
+- `M` `CHANGELOG.md` — Mencatat pembersihan ini dan mengisi hash commit sebelumnya.
+- `M` `Praktikum_Geospasial.ipynb` — Menghapus impor dan pemasangan mapclassify yang tidak dipakai.
+- `M` `requirements.txt` — Menghapus mapclassify.
+- `M` `scripts/prep_data.py` — Menghapus impor numpy yang tidak dipakai.
+
+## `e2e1ba1` (2026-12-12): Memisahkan inferensi Moran global dan eksplorasi LISA
 
 Uji global belum memberi cukup bukti autokorelasi. Bukti lokal perlu dibaca bersama koreksi pengujian berganda.
 
